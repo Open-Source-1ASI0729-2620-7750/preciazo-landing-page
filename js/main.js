@@ -191,7 +191,8 @@
       "videos.productDesc": "Value proposition, multi-store basket comparison, OSRM route planning, and user validation highlights.",
       "videos.teamTitle": "About the Team — PeruTech",
       "videos.teamDesc": "Behind the scenes of our Scrum sprints, DDD architecture, and engineering process at UPC.",
-
+      "videos.watchYoutube": "Watch on YouTube",
+      "videos.watchStream": "Watch on Microsoft Stream",
       "contact.eyebrow": "Support & inquiries",
       "contact.title": "Contact Us",
       "contact.desc": "Have questions about the platform, need technical support, or want to explore a business partnership? Write to us and we will reply in under 24 hours.",
@@ -413,7 +414,8 @@
       "videos.productDesc": "Propuesta de valor, comparador multitienda, optimizador de rutas OSRM y testimonios de validación.",
       "videos.teamTitle": "Sobre el Equipo (About the Team — PeruTech)",
       "videos.teamDesc": "Detrás de escena de nuestros Sprints Scrum, arquitectura DDD y proceso de ingeniería en la UPC.",
-
+      "videos.watchYoutube": "Ver en YouTube",
+      "videos.watchStream": "Ver en Microsoft Stream",
       "contact.eyebrow": "Soporte y consultas",
       "contact.title": "Contáctanos",
       "contact.desc": "¿Tienes preguntas sobre la plataforma, necesitas soporte técnico o quieres explorar una alianza comercial? Escríbenos y te responderemos en menos de 24 horas.",
