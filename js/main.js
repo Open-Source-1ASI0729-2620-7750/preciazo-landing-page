@@ -532,10 +532,9 @@
       if (status) {
         status.textContent =
           currentLocale === "en_US"
-            ? "Thank you! We received your request and will reply shortly."
-            : "¡Gracias! Recibimos tu solicitud y te responderemos pronto.";
+            ? "Static preview: this form does not transmit or store requests. Please email perutech@perutech.com or open the Web App directly."
+            : "Vista estática: este formulario no envía ni guarda solicitudes. Escríbenos a perutech@perutech.com o ingresa directamente a la Web App.";
       }
-      form.reset();
     });
   });
 
