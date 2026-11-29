@@ -360,3 +360,19 @@ textarea { resize: vertical; }
   line-height: 1.6;
   margin-bottom: 12px;
 }
+
+.video-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 12px;
+}
+.video-links a {
+  color: var(--color-turquoise-dark);
+  font-family: var(--font-heading);
+  font-size: 12px;
+  font-weight: 700;
+}
+.video-links a:hover {
+  color: var(--color-black);
+}
