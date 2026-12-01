@@ -376,3 +376,12 @@ textarea { resize: vertical; }
 .video-links a:hover {
   color: var(--color-black);
 }
+
+.price-card {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.price-card.is-dimmed {
+  opacity: 0.62;
+  transform: scale(0.985);
+}

@@ -147,10 +147,10 @@
       "pricing.consumerTab": "Consumer",
       "pricing.merchantTab": "Retail Merchant",
       "pricing.buyerPlanKicker": "Buyer Plan",
-      "pricing.buyerPlanName": "Basic Merchant Plan",
+      "pricing.buyerPlanName": "Free Buyer Plan",
       "pricing.perYear": "/ year",
-      "pricing.buyerTrial": "14-day free trial",
-      "pricing.buyerF1": "Up to 50 published items",
+      "pricing.buyerTrial": "Free access for shoppers",
+      "pricing.buyerF1": "Unlimited shopping lists",
       "pricing.buyerF2": "Shopping lists and budget",
       "pricing.buyerF3": "Basic price comparison",
       "pricing.buyerF4": "Multi-stop route for your trips",
@@ -370,10 +370,10 @@
       "pricing.consumerTab": "Consumidor",
       "pricing.merchantTab": "Comercio Minorista",
       "pricing.buyerPlanKicker": "Plan del Comprador",
-      "pricing.buyerPlanName": "Plan Mercante Básico",
+      "pricing.buyerPlanName": "Plan Comprador Gratis",
       "pricing.perYear": "/ año",
-      "pricing.buyerTrial": "Prueba gratuita por 14 días",
-      "pricing.buyerF1": "Publicación de hasta 50 artículos",
+      "pricing.buyerTrial": "Acceso gratuito para compradores",
+      "pricing.buyerF1": "Listas de compras ilimitadas",
       "pricing.buyerF2": "Listas y presupuesto de compra",
       "pricing.buyerF3": "Comparación básica de precios",
       "pricing.buyerF4": "Ruta multiparada para tus compras",
@@ -517,11 +517,18 @@
 
   document.querySelectorAll(".toggle-option").forEach((option) => {
     option.addEventListener("click", () => {
+      const selectedPlan = option.getAttribute("data-plan-filter");
       document.querySelectorAll(".toggle-option").forEach((item) => {
         const isSelected = item === option;
         item.classList.toggle("is-selected", isSelected);
         item.setAttribute("aria-pressed", String(isSelected));
       });
+      if (selectedPlan) {
+        document.querySelectorAll("[data-plan-card]").forEach((card) => {
+          const matches = card.getAttribute("data-plan-card") === selectedPlan;
+          card.classList.toggle("is-dimmed", !matches);
+        });
+      }
     });
   });
 
@@ -532,10 +539,9 @@
       if (status) {
         status.textContent =
           currentLocale === "en_US"
-            ? "Thank you! We received your request and will reply shortly."
-            : "¡Gracias! Recibimos tu solicitud y te responderemos pronto.";
+            ? "Static preview: this form does not store requests. Please email perutech@perutech.com or open the Web App directly."
+            : "Vista estática: este formulario no guarda solicitudes. Escríbenos a perutech@perutech.com o ingresa directamente a la Web App.";
       }
-      form.reset();
     });
   });
 
@@ -551,6 +557,9 @@
       btn.addEventListener("click", () => {
         termsModal.hidden = true;
       });
+    });
+    termsModal.addEventListener("click", (event) => {
+      if (event.target === termsModal) termsModal.hidden = true;
     });
     document.addEventListener("keydown", (event) => {
       if (event.key === "Escape" && !termsModal.hidden) termsModal.hidden = true;

@@ -14,7 +14,7 @@
     <meta property="og:type" content="website">
     <meta property="og:locale" content="es_PE">
     <meta property="og:site_name" content="Preciazo">
-    <link rel="icon" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/icons/cart3.svg" type="image/svg+xml">
+    <link rel="icon" href="assets/favicon.svg?v=2" type="image/svg+xml">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -256,26 +256,26 @@
             <p data-i18n="pricing.subtitle">Choose the plan that fits your profile.</p>
           </div>
           <div class="pricing-toggle" role="group" aria-label="Filter plans by profile" data-i18n-aria="pricing.toggleAria">
-            <button class="toggle-option is-selected" type="button" aria-pressed="true" data-i18n="pricing.consumerTab">Consumer</button>
-            <button class="toggle-option" type="button" aria-pressed="false" data-i18n="pricing.merchantTab">Retail Merchant</button>
+            <button class="toggle-option is-selected" type="button" aria-pressed="true" data-plan-filter="consumer" data-i18n="pricing.consumerTab">Consumer</button>
+            <button class="toggle-option" type="button" aria-pressed="false" data-plan-filter="merchant" data-i18n="pricing.merchantTab">Retail Merchant</button>
           </div>
           <div class="pricing-grid">
-            <article class="price-card">
+            <article class="price-card" data-plan-card="consumer">
               <p class="card-kicker" data-i18n="pricing.buyerPlanKicker">Buyer Plan</p>
-              <h3 data-i18n="pricing.buyerPlanName">Basic Merchant Plan</h3>
-              <p class="price"><span>S/</span> 49 <small data-i18n="pricing.perYear">/ year</small></p>
-              <p class="price-note" data-i18n="pricing.buyerTrial">14-day free trial</p>
+              <h3 data-i18n="pricing.buyerPlanName">Free Buyer Plan</h3>
+              <p class="price"><span>S/</span> 0 <small data-i18n="pricing.perYear">/ year</small></p>
+              <p class="price-note" data-i18n="pricing.buyerTrial">Free access for shoppers</p>
               <hr>
               <ul class="check-list">
-                <li data-i18n="pricing.buyerF1">Up to 50 published items</li>
+                <li data-i18n="pricing.buyerF1">Unlimited shopping lists</li>
                 <li data-i18n="pricing.buyerF2">Shopping lists and budget</li>
                 <li data-i18n="pricing.buyerF3">Basic price comparison</li>
                 <li data-i18n="pricing.buyerF4">Multi-stop route for your trips</li>
               </ul>
-              <a class="button button-primary button-full" href="#compradores" data-i18n="pricing.buyerCta">Start free</a>
+              <a class="button button-primary button-full" href="https://preciazo-web-app.azurewebsites.net/#/login?role=buyer" target="_blank" rel="noopener noreferrer" data-i18n="pricing.buyerCta">Start free</a>
             </article>
 
-            <article class="price-card price-card-popular">
+            <article class="price-card price-card-popular is-dimmed" data-plan-card="merchant">
               <span class="popular-label" data-i18n="pricing.popularBadge">Most popular</span>
               <p class="card-kicker" data-i18n="pricing.merchantPlanKicker">Merchant Plan</p>
               <h3>Merchant Pro</h3>
@@ -288,7 +288,7 @@
                 <li data-i18n="pricing.merchantF3">Store geolocation</li>
                 <li data-i18n="pricing.merchantF4">Basic analytics reports</li>
               </ul>
-              <a class="button button-primary button-full" href="#comercios" data-i18n="pricing.merchantCta">Register my Store</a>
+              <a class="button button-primary button-full" href="https://preciazo-web-app.azurewebsites.net/#/login?role=merchant" target="_blank" rel="noopener noreferrer" data-i18n="pricing.merchantCta">Register my Store</a>
             </article>
           </div>
         </div>
@@ -307,6 +307,43 @@
           <p class="form-status" data-form-status role="status" aria-live="polite"></p>
         </div>
       </section>
+
+      <section class="faq-section section-white" id="preguntas" aria-labelledby="faq-title">
+        <div class="container">
+          <div class="section-heading centered-heading">
+            <p class="eyebrow" data-i18n="faq.eyebrow">Answers &amp; clarity</p>
+            <h2 id="faq-title" data-i18n="faq.title">Frequently Asked Questions</h2>
+            <p data-i18n="faq.subtitle">Everything you need to know before you start saving.</p>
+          </div>
+          <div class="faq-list">
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-1" id="faq-question-1"><span data-i18n="faq.q1">How does Preciazo compare prices across stores?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-1" role="region" aria-labelledby="faq-question-1" hidden><p data-i18n="faq.a1">It organizes product and price data published by partner merchants alongside recent community reports so you can compare nearby options.</p></div>
+            </article>
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-2" id="faq-question-2"><span data-i18n="faq.q2">How is the optimal Multi-Stop Route calculated?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-2" role="region" aria-labelledby="faq-question-2" hidden><p data-i18n="faq.a2">It considers your list items, store availability, and travel cost to recommend a practical stop order for your trip.</p></div>
+            </article>
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-3" id="faq-question-3"><span data-i18n="faq.q3">Is the app free for buyers?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-3" role="region" aria-labelledby="faq-question-3" hidden><p data-i18n="faq.a3">The initial experience is designed so you can start planning with zero friction. Available plans and benefits will be announced at launch.</p></div>
+            </article>
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-4" id="faq-question-4"><span data-i18n="faq.q4">What types of businesses can join as a Merchant?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-4" role="region" aria-labelledby="faq-question-4" hidden><p data-i18n="faq.a4">Neighborhood bodegas, minimarkets, municipal markets, fairs, local supermarkets, and other retail stores looking to boost visibility.</p></div>
+            </article>
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-5" id="faq-question-5"><span data-i18n="faq.q5">What if a listed price differs from the in-store price?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-5" role="region" aria-labelledby="faq-question-5" hidden><p data-i18n="faq.a5">You can report the discrepancy so the community gets more accurate signals and the merchant can update its listing.</p></div>
+            </article>
+            <article class="faq-item">
+              <h3><button class="faq-question" type="button" aria-expanded="false" aria-controls="faq-answer-6" id="faq-question-6"><span data-i18n="faq.q6">Which Lima districts currently have Preciazo coverage?</span><i class="bi bi-plus-lg" aria-hidden="true"></i></button></h3>
+              <div class="faq-answer" id="faq-answer-6" role="region" aria-labelledby="faq-question-6" hidden><p data-i18n="faq.a6">Initial rollout focuses on Lima Metropolitana and expands gradually as merchant availability and local validations grow.</p></div>
+            </article>
+          </div>
+        </div>
+      </section>
+
 <section class="videos-section section-white" id="videos" aria-labelledby="videos-title">
   <div class="container">
     <div class="section-heading centered-heading">
@@ -388,14 +425,6 @@
             rel="noopener noreferrer"
             data-i18n="videos.watchYoutube">
             Watch on YouTube
-          </a>
-
-          <a
-            href="YOUR_TEAM_STREAM_URL"
-            target="_blank"
-            rel="noopener noreferrer"
-            data-i18n="videos.watchStream">
-            Watch on Microsoft Stream
           </a>
         </div>
       </article>
